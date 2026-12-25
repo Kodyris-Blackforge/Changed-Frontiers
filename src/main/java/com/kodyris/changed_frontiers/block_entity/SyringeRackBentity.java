@@ -7,22 +7,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
+import static com.kodyris.changed_frontiers.block.SyringeRackBlock.HALF;
+
 
 public class SyringeRackBentity extends BaseContainerBlockEntity {
 
 	public static final int AMOUNT_OF_SLOTS = 48;
+	/** {@code @Author} KJEntytek303
+	 * Do not touch item_handler directly, only via getCapability, because it's a multiblock item handler.
+	 */
 	private final ItemStackHandler item_handler = new ItemStackHandler(AMOUNT_OF_SLOTS) {
 		@Override
 		protected void onContentsChanged( int slot ) {
@@ -53,6 +60,10 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 
 	@Override
 	public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+		if( getBlockState().getValue(HALF) == DoubleBlockHalf.UPPER && level.getBlockEntity(getBlockPos().below()) instanceof SyringeRackBentity syringe_rack) {
+			return syringe_rack.getCapability(cap, side);
+		}
+
 		if( cap == ForgeCapabilities.ITEM_HANDLER) {
 			return l_item_handler.cast();
 		}
@@ -65,9 +76,14 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 	}
 	@Override
 	public boolean isEmpty() {
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return true;
+		}
 
-		for( int i=0; i<item_handler.getSlots(); i++) {
-			if( !item_handler.getStackInSlot(i).equals(ItemStack.EMPTY)) {
+		for( int i=0; i<handler.getSlots(); i++) {
+			if( !handler.getStackInSlot(i).equals(ItemStack.EMPTY)) {
 				return false;
 			}
 		}
@@ -77,51 +93,85 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 
 	@Override
 	public ItemStack getItem(int pSlot) {
-		return item_handler.getStackInSlot(pSlot);
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return ItemStack.EMPTY;
+		}
+
+		return handler.getStackInSlot(pSlot);
 	}
 
 	@Override
 	public ItemStack removeItem(int pSlot, int pAmount) {
-		return item_handler.extractItem(pSlot, pAmount, false);
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return ItemStack.EMPTY;
+		}
+		return handler.extractItem(pSlot, pAmount, false);
 	}
 
 	@Override
 	public ItemStack removeItemNoUpdate(int pSlot) {
-		return item_handler.getStackInSlot(pSlot).copyAndClear();
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return ItemStack.EMPTY;
+		}
+		return handler.getStackInSlot(pSlot).copyAndClear();
 	}
 
 	@Override
 	public void setItem(int pSlot, ItemStack pStack) {
-		item_handler.getStackInSlot(pSlot).setCount(0);
-		item_handler.insertItem(pSlot, pStack, false);
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler != null) {
+			handler.getStackInSlot(pSlot).setCount(0);
+			handler.insertItem(pSlot, pStack, false);
+		}
 	}
 
 	@Override
 	public boolean stillValid(Player pPlayer) {
-		return true; //Container.stillValidBlockEntity(this, pPlayer);
+		return Container.stillValidBlockEntity(this, pPlayer);
 	}
 	@Override
 	public void clearContent() {
+		//Ignore warnings, Intellij is wrong here
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return;
+		}
 		for( int i=0; i<AMOUNT_OF_SLOTS; i++) {
-			item_handler.getStackInSlot(i).setCount(0);
+			handler.getStackInSlot(i).setCount(0);
 		}
 	}
 
 	@Override
 	public void saveAdditional( CompoundTag nbt) {
-		nbt.put("inventory", item_handler.serializeNBT());
+		if( getBlockState().getValue(HALF) == DoubleBlockHalf.LOWER) {
+			// item_handler must be touched directly ~KJEntytek303
+			nbt.put("inventory", item_handler.serializeNBT());
+		}
 	}
 
 	@Override
 	public void onLoad() {
 		super.onLoad();
-		l_item_handler = LazyOptional.of( () -> item_handler);
+		if( getBlockState().getValue(HALF) == DoubleBlockHalf.LOWER) {
+			// item_handler must be touched directly ~KJEntytek303
+			l_item_handler = LazyOptional.of(() -> item_handler);
+		}
 	}
 
 	@Override
 	public void load(CompoundTag pTag) {
 		super.load(pTag);
-		item_handler.deserializeNBT(pTag.getCompound("inventory"));
+		if( getBlockState().getValue(HALF) == DoubleBlockHalf.LOWER) {
+			// item_handler must be touched directly ~KJEntytek303
+			item_handler.deserializeNBT(pTag.getCompound("inventory"));
+		}
 	}
 
 	@Override
@@ -132,6 +182,10 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 
 	@Override
 	public boolean canPlaceItem(int pIndex, ItemStack pStack) {
-		return item_handler.isItemValid(pIndex, pStack);
+		var handler = getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+		if( handler == null) {
+			return false;
+		}
+		return handler.isItemValid(pIndex, pStack);
 	}
 }
