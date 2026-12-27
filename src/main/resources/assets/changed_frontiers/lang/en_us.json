@@ -1,69 +1,50 @@
 {
-  "block.changed_frontiers.plhd": "Placeholder - Blocks Below here",
   "block.changed_frontiers.syringe_rack": "Syringe Rack",
 
-  "location.changed_frontiers.plhd": "Placeholder - Locations Below here",
-  "location.changed_frontiers.bunker_07": "Bunker 07",
-  "location.changed_frontiers.site_14": "Site 14",
-
-  "locationtype.changed_frontiers.plhd": "Placeholder - Location Typing Below here",
-  "locationtype.changed_frontiers.human_stronghold": "Human Stronghold",
-  "locationtype.changed_frontiers.abandoned_facility": "Abandonded TSC Facility",
-
-  "entity.changed_frontiers.plhd": "Placeholder - Entities Below here",
-
+  "entity.changed_frontiers.c_exp_015": "C-EXP-015",
+  "entity.changed_frontiers.human": "Human",
+  "entity.changed_frontiers.octf_con_1": "Moth",
+  "entity.changed_frontiers.octf_griffy_1": "Wyvern Mix",
   "entity.changed_frontiers.octf_kodyris_1": "Phoenix Fox Hybrid",
   "entity.changed_frontiers.octf_kodyris_2": "Arctic Fox",
 
-  "entity.changed_frontiers.octf_con_1": "Moth",
+  "item.changed_frontiers.root_beer": "Root Beer",
 
-  "entity.changed_frontiers.octf_griffy_1": "Wyvern Mix",
+  "location.changed_frontiers.bunker_07": "Bunker 07",
+  "location.changed_frontiers.site_14": "Site 14",
 
-  "entity.changed_frontiers.c_exp_015": "C-EXP-015",
+  "locationtype.changed_frontiers.abandoned_facility": "Abandonded TSC Facility",
+  "locationtype.changed_frontiers.human_stronghold": "Human Stronghold",
 
-  "entity.changed_frontiers.human": "Human",
-
-  "npctitle.changed_frontiers.plhd": "Placeholder - NPC Titles Below here",
-
-  "npctitle.changed_frontiers.b07.director": "Director",
-  "npctitle.changed_frontiers.b07.advisor": "Advisor",
-  "npctitle.changed_frontiers.b07.administrator": "Administrator",
-  "npctitle.changed_frontiers.b07.admin_guard": "Admin Sector Guard",
-  "npctitle.changed_frontiers.b07.entrance_guard": "Entrance Guard",
-  "npctitle.changed_frontiers.b07.tf_storage_guard": "Biological Materials Guard",
-  "npctitle.changed_frontiers.b07.decontamination_guard": "Decontamination Guard",
-  "npctitle.changed_frontiers.b07.personnel": "Bunker 07 Personnel",
-
-  "npc.changed_frontiers.plhd": "Placeholder - NPC Names Below here",
-
-  "npc.changed_frontiers.b07.director_name": "Kodyris",
-  "npc.changed_frontiers.b07.advisor_name": "Null",
   "npc.changed_frontiers.b07.administrator_name": "Null",
+  "npc.changed_frontiers.b07.advisor_name": "Null",
+  "npc.changed_frontiers.b07.director_name": "Kodyris",
 
-  "npcdia.changed_frontiers.plhd": "Placeholder - NPC Dialogue Below here",
-
-  "npcdia.changed_frontiers.b07.director.plhd": "Placeholder",
-
-  "npcdia.changed_frontiers.b07.advisor.plhd": "Placeholder",
-
+  "npcdia.changed_frontiers.b07.admin_guard.plhd": "Placeholder",
   "npcdia.changed_frontiers.b07.administrator.plhd": "Placeholder",
-
-  "npcdia.changed_frontiers.b07.tf_storage_guard.plhd": "Placeholder",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.1": "Sorry, your not on the list.",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.2": "Sorry, your not on the list.  Move on.",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.3": "Sorry, your not on the list to enter.",
+  "npcdia.changed_frontiers.b07.advisor.plhd": "Placeholder",
+  "npcdia.changed_frontiers.b07.decontamination_guard.plhd": "Placeholder",
+  "npcdia.changed_frontiers.b07.director.plhd": "Placeholder",
+  "npcdia.changed_frontiers.b07.entrance_guard.plhd": "Placeholder",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.OCTF":"you have access to %tfname%, from locker %lockernumber%.",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.PhoenixTF": "you have access to the Phoenix TF in the main lockers.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.access.1": "You are on the list, ",
   "npcdia.changed_frontiers.b07.tf_storage_guard.access.2": "You are no- oh never mind, you are on the list, ",
   "npcdia.changed_frontiers.b07.tf_storage_guard.access.3": "You're on the list, ",
   "npcdia.changed_frontiers.b07.tf_storage_guard.access.rare.1": "Yro'ue on the list, ",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.PhoenixTF": "you have access to the Phoenix TF in the main lockers.",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.OCTF":"you have access to %tfname%, from locker %lockernumber%.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.all":"seems like your on all of them. Your tf is %tfname%, from locker %lockernumber%",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.1": "Sorry, your not on the list.",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.2": "Sorry, your not on the list.  Move on.",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.3": "Sorry, your not on the list to enter.",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.plhd": "Placeholder",
 
-  "npcdia.changed_frontiers.b07.entrance_guard.plhd": "Placeholder",
-
-  "npcdia.changed_frontiers.b07.admin_guard.plhd": "Placeholder",
-
-  "npcdia.changed_frontiers.b07.decontamination_guard.plhd": "Placeholder",
+  "npctitle.changed_frontiers.b07.admin_guard": "Admin Sector Guard",
+  "npctitle.changed_frontiers.b07.administrator": "Administrator",
+  "npctitle.changed_frontiers.b07.advisor": "Advisor",
+  "npctitle.changed_frontiers.b07.decontamination_guard": "Decontamination Guard",
+  "npctitle.changed_frontiers.b07.director": "Director",
+  "npctitle.changed_frontiers.b07.entrance_guard": "Entrance Guard",
+  "npctitle.changed_frontiers.b07.personnel": "Bunker 07 Personnel",
+  "npctitle.changed_frontiers.b07.tf_storage_guard": "Biological Materials Guard"
 
 }
