@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "changed_frontiers.refmap.json",
   "mixins": [
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
