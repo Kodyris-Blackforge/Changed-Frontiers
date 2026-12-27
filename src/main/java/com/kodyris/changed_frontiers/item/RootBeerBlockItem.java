@@ -1,19 +1,21 @@
 package com.kodyris.changed_frontiers.item;
 
 import com.kodyris.changed_frontiers.forgecaps.PlayerVariables;
+import com.kodyris.changed_frontiers.init.CFrontiersBlocks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 
-public class RootBeerItem extends Item {
+public class RootBeerBlockItem extends BlockItem {
 
-	public RootBeerItem(Properties pProperties) {
-		super(pProperties);
+
+	public RootBeerBlockItem(Properties pProperties) {
+		super(CFrontiersBlocks.ROOT_BEER.get(), pProperties);
 	}
 
 	@Override

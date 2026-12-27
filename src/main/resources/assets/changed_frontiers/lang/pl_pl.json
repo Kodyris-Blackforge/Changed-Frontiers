@@ -1,5 +1,6 @@
 {
+  "block.changed_frontiers.root_beer": "Piwo korzenne",
   "block.changed_frontiers.syringe_rack": "Szafa na strzykawki",
 
-  "item.changed_frontiers.root_beer": "Piwo korzenne"
+  "creative_tab.changed_frontiers": "Changed Frontiers"
 }

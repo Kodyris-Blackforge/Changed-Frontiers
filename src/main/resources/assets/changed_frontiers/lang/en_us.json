@@ -1,5 +1,8 @@
 {
+  "block.changed_frontiers.root_beer": "Root Beer",
   "block.changed_frontiers.syringe_rack": "Syringe Rack",
+
+  "creative_tab.changed_frontiers": "Changed Frontiers",
 
   "entity.changed_frontiers.c_exp_015": "C-EXP-015",
   "entity.changed_frontiers.human": "Human",
@@ -7,8 +10,6 @@
   "entity.changed_frontiers.octf_griffy_1": "Wyvern Mix",
   "entity.changed_frontiers.octf_kodyris_1": "Phoenix Fox Hybrid",
   "entity.changed_frontiers.octf_kodyris_2": "Arctic Fox",
-
-  "item.changed_frontiers.root_beer": "Root Beer",
 
   "location.changed_frontiers.bunker_07": "Bunker 07",
   "location.changed_frontiers.site_14": "Site 14",
