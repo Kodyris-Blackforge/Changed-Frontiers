@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "amount_stacked=1": {
+      "model": "changed_frontiers:block/root_beer1"
+    },
+    "amount_stacked=2": {
+      "model": "changed_frontiers:block/root_beer2"
+    },
+    "amount_stacked=3": {
+      "model": "changed_frontiers:block/root_beer3"
+    },
+    "amount_stacked=4": {
+      "model": "changed_frontiers:block/root_beer4"
+    }
+  }
+}
