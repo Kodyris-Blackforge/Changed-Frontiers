@@ -3,6 +3,7 @@ package com.kodyris.changed_frontiers.block;
 import com.kodyris.changed_frontiers.init.CFrontiersBlocks;
 import com.kodyris.changed_frontiers.init.CFrontiersItems;
 import com.kodyris.changed_frontiers.item.RootBeerBlockItem;
+import net.ltxprogrammer.changed.init.ChangedSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -81,7 +82,9 @@ public class RootBeerBlock extends Block {
 				pPos,
 				CFrontiersBlocks.ROOT_BEER.get().defaultBlockState().setValue(AMOUNT_STACKED, pState.getValue(AMOUNT_STACKED) + 1)
 			);
-			used_stack.shrink(1);
+			if( !pPlayer.isCreative()) {
+				used_stack.shrink(1);
+			}
 			return InteractionResult.sidedSuccess(false);
 		}
 
@@ -94,7 +97,9 @@ public class RootBeerBlock extends Block {
 					CFrontiersBlocks.ROOT_BEER.get().defaultBlockState().setValue(AMOUNT_STACKED, pState.getValue(AMOUNT_STACKED) - 1)
 				);
 			}
-			pPlayer.addItem(new ItemStack( item_instance, 1));
+			if( !pPlayer.isCreative()) {
+				pPlayer.addItem(new ItemStack(item_instance, 1));
+			}
 			return InteractionResult.sidedSuccess(false);
 		}
 		return InteractionResult.PASS;
