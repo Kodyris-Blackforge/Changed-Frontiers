@@ -7,6 +7,7 @@ import com.kodyris.changed_frontiers.init.CFrontiersCTTabs;
 import com.kodyris.changed_frontiers.init.CFrontiersEntityTypes;
 import com.kodyris.changed_frontiers.init.CFrontiersItems;
 import com.kodyris.changed_frontiers.init.CFrontiersMenus;
+import com.kodyris.changed_frontiers.init.CFrontiersTransfurs;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +40,7 @@ public class ChangedFrontiers
         CFrontiersBlockEntities.CFRONTIERS_BLOCK_ENTITY_REGISTER.register(modEventBus);
         CFrontiersCTTabs.CFRONTIERS_CT_TAB_REGISTER.register(modEventBus);
         CFrontiersMenus.CFRONTIERS_MENUS_REGISTER.register(modEventBus);
+        CFrontiersTransfurs.CFRONTIERS_TF_REGISTER.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
     }
