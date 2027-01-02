@@ -5,13 +5,16 @@ import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
+import net.ltxprogrammer.changed.init.ChangedAttributes;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -32,6 +35,17 @@ public class PhoenixFox extends ChangedEntity {
 	@Override
 	public Color3 getTransfurColor(TransfurCause cause) {
 		return Color3.fromInt(0x660f0f);
+	}
+
+	@Override
+	protected void setAttributes(AttributeMap attributes) {
+		super.setAttributes(attributes);
+		attributes.getInstance(Attributes.MOVEMENT_SPEED).setBaseValue(1.0F);
+		attributes.getInstance(ForgeMod.SWIM_SPEED.get()).setBaseValue(0.95F);
+		attributes.getInstance(Attributes.ATTACK_DAMAGE).setBaseValue(4.0F);
+		attributes.getInstance(Attributes.ARMOR).setBaseValue(2.0F);
+		attributes.getInstance(ChangedAttributes.AIR_CAPACITY.get()).setBaseValue(10.0F);
+		attributes.getInstance(ChangedAttributes.FALL_RESISTANCE.get()).setBaseValue(1.5F);
 	}
 
 	public static class ATInit {
